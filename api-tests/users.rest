@@ -1,0 +1,53 @@
+### Users APIs
+
+@api_host = http://localhost:3000/api/users
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OSwiaWF0IjoxNzU2OTAyNDUzLCJleHAiOjE3NTk0OTQ0NTN9.PvUQ8NPsK0nRnkqn8gXJ7ktM5m2flI7o5HsO26LVD_U
+
+### Get all users (Admin only)
+# @name getUsers
+GET {{api_host}}/
+Authorization: Bearer {{token}}
+
+### Update user profile
+# @name updateProfile
+PUT {{api_host}}/update-profile
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "name": "New Name",
+    "email": "new.email@example.com",
+    "newPassword": "NewPassword123"
+}
+
+### Upload avatar
+# @name uploadAvatar
+# Note: To test this endpoint, you need to use a tool that supports multipart/form-data requests.
+# In VS Code with the REST Client extension, you can do this by providing the path to the file.
+# Example:
+# POST {{api_host}}/upload-avatar
+# Authorization: Bearer {{token}}
+# Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+#
+# ------WebKitFormBoundary7MA4YWxkTrZu0gW
+# Content-Disposition: form-data; name="avatar"; filename="avatar.png"
+# Content-Type: image/png
+#
+# < /path/to/your/avatar.png
+# ------WebKitFormBoundary7MA4YWxkTrZu0gW--
+POST {{api_host}}/upload-avatar
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="avatar"; filename="avatar.png"
+Content-Type: image/png
+
+< /c:/Users/saika/OneDrive/Desktop/New folder/api-tests/avatar.png
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+
+### Get my tasks
+# @name getMyTasks
+GET {{api_host}}/my-tasks
+Authorization: Bearer {{token}}

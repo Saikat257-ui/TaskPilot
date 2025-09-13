@@ -1,0 +1,25 @@
+### Notifications APIs
+
+@api_host = http://localhost:3000/api/notifications
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OSwiaWF0IjoxNzU2OTAyNDUzLCJleHAiOjE3NTk0OTQ0NTN9.PvUQ8NPsK0nRnkqn8gXJ7ktM5m2flI7o5HsO26LVD_U
+@notification_id = 1
+
+### Get all notifications
+# @name getNotifications
+GET {{api_host}}/
+Authorization: Bearer {{token}}
+
+### Mark all notifications as read
+# @name markAllAsRead
+PATCH {{api_host}}/mark-all-read
+Authorization: Bearer {{token}}
+
+### Mark a notification as read
+# @name markAsRead
+PATCH {{api_host}}/{{notification_id}}/read
+Authorization: Bearer {{token}}
+
+### Delete a notification
+# @name deleteNotification
+DELETE {{api_host}}/{{notification_id}}
+Authorization: Bearer {{token}}

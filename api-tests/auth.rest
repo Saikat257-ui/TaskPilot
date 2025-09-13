@@ -1,0 +1,31 @@
+### Auth APIs
+
+@api_host = http://localhost:3000/api/auth
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OSwiaWF0IjoxNzU2OTAyNDUzLCJleHAiOjE3NTk0OTQ0NTN9.PvUQ8NPsK0nRnkqn8gXJ7ktM5m2flI7o5HsO26LVD_U
+
+### Register a new user
+# @name register
+POST {{api_host}}/register
+Content-Type: application/json
+
+{
+    "name": "Test3 User",
+    "email": "test3.user@example.com",
+    "password": "Password12345"
+}
+
+### Login as a user
+# @name login
+POST {{api_host}}/login
+Content-Type: application/json
+
+{
+    "email": "test.user@example.com",
+    "password": "Password123"
+}
+
+### Get current user
+# @name getMe
+GET {{api_host}}/me
+Authorization: Bearer {{token}}
+

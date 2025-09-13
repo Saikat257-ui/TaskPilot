@@ -1,0 +1,59 @@
+### Tasks APIs
+
+@api_host = http://localhost:3000/api/tasks
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OSwiaWF0IjoxNzU2OTAyNDUzLCJleHAiOjE3NTk0OTQ0NTN9.PvUQ8NPsK0nRnkqn8gXJ7ktM5m2flI7o5HsO26LVD_U
+@task_id = 1
+
+### Create a new task
+# @name createTask
+POST {{api_host}}/
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "title": "My new task",
+    "description": "This is a description of my new task.",
+    "dueDate": "2025-12-31T23:59:59.000Z",
+    "assignedTo": 9,
+    "priority": "medium"
+}
+
+### Get all tasks
+# @name getTasks
+GET {{api_host}}/
+Authorization: Bearer {{token}}
+
+### Get a task by id
+# @name getTask
+GET {{api_host}}/{{task_id}}
+Authorization: Bearer {{token}}
+
+### Update a task
+# @name updateTask
+PUT {{api_host}}/{{task_id}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "title": "My updated task",
+    "description": "This is an updated description.",
+    "dueDate": "2026-01-15T23:59:59.000Z",
+    "assignedTo": 9,
+    "status": "in-progress",
+    "priority": "high"
+}
+
+### Delete a task
+# @name deleteTask
+DELETE {{api_host}}/{{task_id}}
+Authorization: Bearer {{token}}
+
+### Mark a task as complete
+# @name completeTask
+PATCH {{api_host}}/{{task_id}}/complete
+Authorization: Bearer {{token}}
+
+### Mark a task as in-progress
+# @name setInProgress
+PATCH {{api_host}}/{{task_id}}/in-progress
+Authorization: Bearer {{token}}

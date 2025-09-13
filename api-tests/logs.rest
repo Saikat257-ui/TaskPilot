@@ -1,0 +1,14 @@
+### Logs APIs
+
+@api_host = http://localhost:3000/api/logs
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OSwiaWF0IjoxNzU2OTAyNDUzLCJleHAiOjE3NTk0OTQ0NTN9.PvUQ8NPsK0nRnkqn8gXJ7ktM5m2flI7o5HsO26LVD_U
+
+### Get all activity logs (Admin only)
+# @name getActivityLogs
+GET {{api_host}}/
+Authorization: Bearer {{token}}
+
+### Get my activity
+# @name getMyActivity
+GET {{api_host}}/my-activity
+Authorization: Bearer {{token}}
