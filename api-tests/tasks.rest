@@ -1,7 +1,7 @@
 ### Tasks APIs
 
 @api_host = http://localhost:3000/api/tasks
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OSwiaWF0IjoxNzU2OTAyNDUzLCJleHAiOjE3NTk0OTQ0NTN9.PvUQ8NPsK0nRnkqn8gXJ7ktM5m2flI7o5HsO26LVD_U
+@token = YOUR_JWT_TOKEN_HERE
 @task_id = 1
 
 ### Create a new task
